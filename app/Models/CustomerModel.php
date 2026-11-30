@@ -30,7 +30,7 @@ class CustomerModel extends Model
 
     // Validation
     protected $validationRules      = [
-        'name'        => 'required|min_length[3]|max_length[150]',
+        'name'        => 'permit_empty|min_length[3]|max_length[150]',
         'phone'       => 'permit_empty|numeric|min_length[9]|max_length[15]',
         'origin_type' => 'required|in_list[domestic,international]',
         'origin'      => 'required|max_length[100]',
@@ -38,7 +38,7 @@ class CustomerModel extends Model
     ];
     protected $validationMessages   = [
         'name' => [
-            'required'   => 'Nama pengunjung wajib diisi.',
+            'permit_empty'   => 'Jika nama kosong, maka nama guide akan digunakan',
             'min_length' => 'Nama minimal 3 karakter.',
             'max_length' => 'Nama maksimal 150 karakter.',
         ],

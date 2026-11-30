@@ -13,22 +13,6 @@
             <p class="text-sm text-slate-500 mt-0.5">Input transaksi tiket pengunjung &amp; cetak tiket fisik pertunjukan.</p>
         </div>
         <div class="mt-3 sm:mt-0 flex flex-wrap items-center gap-2.5">
-            <div class="inline-flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200 shadow-xs">
-                <span class="text-[11px] font-bold text-slate-500 uppercase px-2 flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5 text-brand-gold" fill="currentColor" viewBox="0 0 20 20">
-                        <path clip-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" fill-rule="evenodd"></path>
-                    </svg>
-                    Sesi:
-                </span>
-                <button type="button" id="btn-session-1" onclick="setShowTime('<?= esc($showTimes['session_1']) ?>', 1)" 
-                    class="session-btn px-2.5 py-1 text-xs font-bold rounded-md transition shadow-xs bg-brand-charcoal text-white">
-                    <?= esc($showTimes['session_1']) ?> WITA
-                </button>
-                <button type="button" id="btn-session-2" onclick="setShowTime('<?= esc($showTimes['session_2']) ?>', 2)" 
-                    class="session-btn px-2.5 py-1 text-xs font-bold rounded-md transition text-slate-600 hover:text-slate-900">
-                    <?= esc($showTimes['session_2']) ?> WITA
-                </button>
-            </div>
             <button class="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-slate-600 bg-white border border-slate-300 rounded-lg shadow-sm hover:bg-slate-50 active:bg-slate-100 transition" onclick="resetTransaction()" type="button">
                 <svg class="w-3.5 h-3.5 mr-1 text-slate-500" fill="none" stroke="currentColor" viewbox="0 0 24 24">
                     <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
@@ -55,15 +39,24 @@
                     <div>
                         <div class="flex items-center justify-between mb-1">
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider" for="visitor-name">
-                                Nama Pengunjung / Perwakilan <span class="text-brand-red">*</span>
+                                Nama Pengunjung / Perwakilan
                             </label>
-                            <button type="button" id="btn-use-guide-name" onclick="fillVisitorWithGuideName()" class="hidden inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded transition">
-                                <svg class="w-3 h-3 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                                Gunakan Nama Guide
-                            </button>
                         </div>
                         <input class="input-design input-text w-full text-sm rounded-lg border-slate-300 focus:border-brand-red focus:ring-brand-red transition px-3 py-2" id="visitor-name" placeholder="Contoh: Budi Santoso / John Doe" type="text" />
                         <p class="field-error hidden mt-1 text-xs text-rose-600" data-error="customer_name"></p>
+                        <!-- Hint muncul saat mode guide aktif tapi belum ada guide dipilih -->
+                        <p id="visitor-name-hint" class="hidden mt-1 text-xs font-medium text-amber-600">Pilih guide terlebih dahulu untuk mengisi nama.</p>
+                        <!-- Sumber nama: hanya satu yang boleh tercentang (Pengunjung ATAU Guide) -->
+                        <div class="flex items-center gap-5 mt-2.5">
+                            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none" for="name-source-visitor">
+                                <input class="w-4 h-4 rounded border-slate-300 text-brand-charcoal accent-brand-charcoal focus:ring-brand-red cursor-pointer" id="name-source-visitor" type="checkbox" checked>
+                                Pengunjung
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none" for="name-source-guide">
+                                <input class="w-4 h-4 rounded border-slate-300 text-brand-charcoal accent-brand-charcoal focus:ring-brand-red cursor-pointer" id="name-source-guide" type="checkbox">
+                                Guide
+                            </label>
+                        </div>
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
@@ -170,13 +163,13 @@
                 <p class="field-error hidden mt-1 text-xs text-rose-600 mb-3" data-error="ticket_items"></p>
 
                 <!-- Guide Selection Card -->
-                <div class="mb-4 p-3.5 rounded-xl border border-slate-200 bg-white transition-all" id="guide-selection-section">
+                <div class="mb-3 p-3.5 rounded-xl border border-slate-200 bg-white transition-all" id="guide-selection-section">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
                             <div class="w-8 h-8 rounded-lg bg-brand-charcoal text-white flex items-center justify-center shrink-0">
                                 <svg class="w-4 h-4 text-brand-gold" fill="currentColor" viewBox="0 0 16 16">
-                                    <path d="M10 9.05a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/>
-                                    <path d="M2 1a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zM1 3a1 1 0 0 1 1-1h2v2H1zm4 10V2h9a1 1 0 0 1 1 1v9c0 .285-.12.543-.31.725C14.15 11.494 12.822 10 10 10c-3.037 0-4.345 1.73-4.798 3zm-4-2h3v2H2a1 1 0 0 1-1-1zm3-1H1V8h3zm0-3H1V5h3z"/>
+                                    <path d="M10 9.05a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5" />
+                                    <path d="M2 1a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zM1 3a1 1 0 0 1 1-1h2v2H1zm4 10V2h9a1 1 0 0 1 1 1v9c0 .285-.12.543-.31.725C14.15 11.494 12.822 10 10 10c-3.037 0-4.345 1.73-4.798 3zm-4-2h3v2H2a1 1 0 0 1-1-1zm3-1H1V8h3zm0-3H1V5h3z" />
                                 </svg>
                             </div>
                             <div>
@@ -202,7 +195,9 @@
                                 Pilih Pemandu Wisata (Guide) <span class="text-brand-red">*</span>
                             </label>
                             <button type="button" onclick="openPosGuideModal()" class="inline-flex items-center gap-1 text-[11px] font-bold text-brand-red hover:text-slate-900 transition">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                </svg>
                                 Tambah Guide
                             </button>
                         </div>
@@ -211,7 +206,7 @@
                             <!-- State kosong: warning ini dihapus otomatis setelah guide pertama tersimpan -->
                             <div id="guide-empty-state" class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
                                 <svg class="w-4 h-4 text-amber-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
                                 </svg>
                                 <span>Belum ada data guide aktif di sistem. Tambahkan lewat tombol di atas, atau kelola di menu <a href="<?= base_url('admin/guides') ?>" class="font-bold underline">Guides</a>.</span>
                             </div>
@@ -219,9 +214,9 @@
                             <select id="select-guide" onchange="onGuideSelected(this.value)" class="input-design form-select w-full text-sm font-semibold rounded-lg border-slate-300 focus:border-brand-red focus:ring-brand-red">
                                 <option value="">-- Pilih Guide --</option>
                                 <?php foreach ($guides as $gd): ?>
-                                    <?php 
-                                        $langs = is_array($gd['languages']) ? $gd['languages'] : (is_string($gd['languages']) ? json_decode($gd['languages'], true) : []);
-                                        $langText = !empty($langs) && is_array($langs) ? ' (' . implode(', ', $langs) . ')' : '';
+                                    <?php
+                                    $langs = is_array($gd['languages']) ? $gd['languages'] : (is_string($gd['languages']) ? json_decode($gd['languages'], true) : []);
+                                    $langText = !empty($langs) && is_array($langs) ? ' (' . implode(', ', $langs) . ')' : '';
                                     ?>
                                     <option value="<?= $gd['id'] ?>" data-name="<?= esc($gd['name']) ?>" data-code="<?= esc($gd['code']) ?>">
                                         [<?= esc($gd['code']) ?>] <?= esc($gd['name']) ?><?= esc($langText) ?>
@@ -231,15 +226,28 @@
                             <p class="field-error hidden mt-1 text-xs text-rose-600" data-error="guide_id"></p>
                             <div id="guide-selected-info" class="mt-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 flex items-center justify-between hidden">
                                 <span class="font-medium">Guide terpilih: <strong id="guide-selected-name">-</strong></span>
-                                <div class="flex items-center gap-2">
-                                    <button type="button" onclick="fillVisitorWithGuideName()" class="text-[11px] font-bold bg-white text-emerald-700 hover:bg-emerald-100/70 border border-emerald-300 px-2 py-0.5 rounded shadow-xs transition">
-                                        Isi ke Nama Perwakilan
-                                    </button>
-                                    <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">Tercatat di Struk</span>
-                                </div>
+                                <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">Tercatat di Struk</span>
                             </div>
                         <?php endif; ?>
                     </div>
+                </div>
+
+                <!-- div session tiket -->
+                <div class=" mb-2 inline-flex items-center bg-slate-100 p-1 rounded-lg border border-slate-200 shadow-xs">
+                    <span class="text-[11px] font-bold text-slate-500 uppercase px-2 flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5 text-brand-gold" fill="currentColor" viewBox="0 0 20 20">
+                            <path clip-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" fill-rule="evenodd"></path>
+                        </svg>
+                        Sesi:
+                    </span>
+                    <button type="button" id="btn-session-1" onclick="setShowTime('<?= esc($showTimes['session_1']) ?>', 1)"
+                        class="session-btn px-2.5 py-1 text-xs font-bold rounded-md transition shadow-xs bg-brand-charcoal text-white">
+                        <?= esc($showTimes['session_1']) ?> WITA
+                    </button>
+                    <button type="button" id="btn-session-2" onclick="setShowTime('<?= esc($showTimes['session_2']) ?>', 2)"
+                        class="session-btn px-2.5 py-1 text-xs font-bold rounded-md transition text-slate-600 hover:text-slate-900">
+                        <?= esc($showTimes['session_2']) ?> WITA
+                    </button>
                 </div>
 
                 <div class="space-y-3" id="tickets-container"></div>
@@ -382,66 +390,66 @@
 
 <!-- Modal Tambah Guide: simpan ke tabel guides lalu langsung pilih di dropdown POS -->
 <div class="modal fade" id="posGuideModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content">
-      <form id="posGuideForm" method="POST" action="<?= base_url('admin/guides/store') ?>" class="needs-validation" novalidate>
-        <?= csrf_field() ?>
-        <div class="modal-header">
-          <h5 class="modal-title" id="posGuideModalTitle">Tambah Guide</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <form id="posGuideForm" method="POST" action="<?= base_url('admin/guides/store') ?>" class="needs-validation" novalidate>
+                <?= csrf_field() ?>
+                <div class="modal-header">
+                    <h5 class="modal-title" id="posGuideModalTitle">Tambah Guide</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-gray small mb-3">Guide baru otomatis tersimpan ke menu Guides dan langsung terpilih pada transaksi ini.</p>
+
+                    <input type="hidden" id="ng-code" name="code" value="">
+
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label for="ng-name" class="form-label">Nama Guide <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="ng-name" name="name" placeholder="Contoh: Wayan Suardana" required>
+                            <div class="invalid-feedback">Kolom nama guide tidak boleh kosong.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="ng-phone" class="form-label">No. HP / WhatsApp <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="ng-phone" name="phone" placeholder="Contoh: 081234567890" required>
+                            <div class="invalid-feedback">Kolom no. HP / WhatsApp tidak boleh kosong.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="ng-email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="ng-email" name="email" placeholder="Contoh: guide@gmail.com" required>
+                            <div class="invalid-feedback">Kolom email tidak boleh kosong.</div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="ng-gender" class="form-label">Jenis Kelamin <span class="text-danger">*</span></label>
+                            <select class="form-select" id="ng-gender" name="gender" required>
+                                <option value="" selected disabled>- Pilih Gender -</option>
+                                <option value="L">Laki-laki</option>
+                                <option value="P">Perempuan</option>
+                            </select>
+                            <div class="invalid-feedback">Kolom jenis kelamin tidak boleh kosong.</div>
+                        </div>
+                        <div class="col-md-8">
+                            <label for="ng-languages" class="form-label">Bahasa yang Dikuasai <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="ng-languages" name="languages" placeholder="Indonesia, English" required>
+                            <div class="invalid-feedback">Kolom bahasa yang dikuasai tidak boleh kosong.</div>
+                            <div class="form-text">Pisahkan dengan koma.</div>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="ng-notes" class="form-label">Catatan Tambahan</label>
+                            <textarea class="form-control" id="ng-notes" name="notes" rows="2" placeholder="Catatan opsional mengenai guide ini..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary" id="posGuideSubmitBtn">Simpan &amp; Pilih Guide</button>
+                </div>
+            </form>
         </div>
-        <div class="modal-body">
-          <p class="text-gray small mb-3">Guide baru otomatis tersimpan ke menu Guides dan langsung terpilih pada transaksi ini.</p>
-
-          <input type="hidden" id="ng-code" name="code" value="">
-
-          <div class="row g-3">
-            <div class="col-md-12">
-              <label for="ng-name" class="form-label">Nama Guide <span class="text-danger">*</span></label>
-              <input type="text" class="form-control" id="ng-name" name="name" placeholder="Contoh: Wayan Suardana" required>
-              <div class="invalid-feedback">Kolom nama guide tidak boleh kosong.</div>
-            </div>
-
-            <div class="col-md-6">
-              <label for="ng-phone" class="form-label">No. HP / WhatsApp <span class="text-danger">*</span></label>
-              <input type="text" class="form-control" id="ng-phone" name="phone" placeholder="Contoh: 081234567890" required>
-              <div class="invalid-feedback">Kolom no. HP / WhatsApp tidak boleh kosong.</div>
-            </div>
-            <div class="col-md-6">
-              <label for="ng-email" class="form-label">Email <span class="text-danger">*</span></label>
-              <input type="email" class="form-control" id="ng-email" name="email" placeholder="Contoh: guide@gmail.com" required>
-              <div class="invalid-feedback">Kolom email tidak boleh kosong.</div>
-            </div>
-
-            <div class="col-md-4">
-              <label for="ng-gender" class="form-label">Jenis Kelamin <span class="text-danger">*</span></label>
-              <select class="form-select" id="ng-gender" name="gender" required>
-                <option value="" selected disabled>- Pilih Gender -</option>
-                <option value="L">Laki-laki</option>
-                <option value="P">Perempuan</option>
-              </select>
-              <div class="invalid-feedback">Kolom jenis kelamin tidak boleh kosong.</div>
-            </div>
-            <div class="col-md-8">
-              <label for="ng-languages" class="form-label">Bahasa yang Dikuasai <span class="text-danger">*</span></label>
-              <input type="text" class="form-control" id="ng-languages" name="languages" placeholder="Indonesia, English" required>
-              <div class="invalid-feedback">Kolom bahasa yang dikuasai tidak boleh kosong.</div>
-              <div class="form-text">Pisahkan dengan koma.</div>
-            </div>
-
-            <div class="col-12">
-              <label for="ng-notes" class="form-label">Catatan Tambahan</label>
-              <textarea class="form-control" id="ng-notes" name="notes" rows="2" placeholder="Catatan opsional mengenai guide ini..."></textarea>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-          <button type="submit" class="btn btn-primary" id="posGuideSubmitBtn">Simpan &amp; Pilih Guide</button>
-        </div>
-      </form>
     </div>
-  </div>
 </div>
 
 <script>
@@ -755,15 +763,55 @@
         calculateChange();
     }
 
-    function fillVisitorWithGuideName() {
-        if (!posState.guide_name) return;
-        const input = document.getElementById('visitor-name');
-        input.value = posState.guide_name;
-        input.dispatchEvent(new Event('input'));
-        if (typeof toastr !== 'undefined') {
-            toastr.info('Nama perwakilan pengunjung diisi nama guide: ' + posState.guide_name, '', { timeOut: 1500 });
-        }
+    // --- Sumber nama perwakilan: Pengunjung atau Guide (hanya satu yang aktif) ---
+    let nameSource = 'visitor';     // 'visitor' = nama pengunjung, 'guide' = nama guide
+    let originalVisitorName = '';   // nama pengunjung asli, disimpan sebelum digantikan nama guide
+
+    function setNameSource(source) {
+        nameSource = source;
+        // Paksa checkbox eksklusif: satu tercentang, satu lepas
+        document.getElementById('name-source-visitor').checked = (source === 'visitor');
+        document.getElementById('name-source-guide').checked = (source === 'guide');
+        // Centang Guide otomatis buka section guide supaya guide bisa dipilih
+        if (source === 'guide' && !posState.guide_enabled) setGuideEnabled(true);
+        syncVisitorNameInput();
     }
+
+    // Satu-satunya penulis input visitor-name supaya state nama tidak saling tabrakan
+    function syncVisitorNameInput() {
+        const input = document.getElementById('visitor-name');
+        const hint = document.getElementById('visitor-name-hint');
+        if (nameSource === 'guide') {
+            // Mode guide: input dikunci (visual abu via CSS .input-design[readonly]), isi nama guide
+            input.readOnly = true;
+            if (posState.guide_name) {
+                input.value = posState.guide_name;
+                input.placeholder = 'Nama guide terisi otomatis';
+                if (hint) hint.classList.add('hidden');
+            } else {
+                input.value = '';
+                input.placeholder = 'Pilih guide terlebih dahulu';
+                if (hint) hint.classList.remove('hidden');
+            }
+        } else {
+            // Mode pengunjung: input terbuka kembali, isi nama pengunjung semula
+            input.readOnly = false;
+            input.placeholder = 'Contoh: Budi Santoso / John Doe';
+            input.value = originalVisitorName;
+            if (hint) hint.classList.add('hidden');
+        }
+        input.dispatchEvent(new Event('input'));
+    }
+
+    // Checkbox sumber nama: wajib selalu ada satu yang tercentang
+    document.getElementById('name-source-visitor').addEventListener('change', e => {
+        if (e.target.checked) setNameSource('visitor');
+        else e.target.checked = true;
+    });
+    document.getElementById('name-source-guide').addEventListener('change', e => {
+        if (e.target.checked) setNameSource('guide');
+        else e.target.checked = true;
+    });
 
     function setGuideEnabled(enabled) {
         posState.guide_enabled = enabled;
@@ -793,6 +841,8 @@
             const selectedInfo = document.getElementById('guide-selected-info');
             if (selectedInfo) selectedInfo.classList.add('hidden');
             if (summaryGuideRow) summaryGuideRow.classList.add('hidden');
+            // Guide dimatikan: sumber nama wajib kembali ke Pengunjung
+            if (nameSource === 'guide') setNameSource('visitor');
         }
         clearFieldErrors();
     }
@@ -811,6 +861,8 @@
             if (selectedInfo) selectedInfo.classList.add('hidden');
             if (summaryGuideRow) summaryGuideRow.classList.add('hidden');
             if (btnUseGuide) btnUseGuide.classList.add('hidden');
+            // Guide dilepas: mode guide jadi kosong + hint pilih guide
+            if (nameSource === 'guide') syncVisitorNameInput();
             return;
         }
 
@@ -838,13 +890,21 @@
                 btnUseGuide.classList.add('hidden');
             }
         }
+        // Guide terpilih: mode guide langsung isi input dengan nama guide
+        if (nameSource === 'guide') syncVisitorNameInput();
         clearFieldErrors();
     }
 
     // ---- Modal Tambah Guide dari POS: simpan via AJAX lalu langsung pilih ----
     let posGuideModal = null;
     const posGuideModalEl = document.getElementById('posGuideModal');
-    const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    } [c]));
 
     function openPosGuideModal() {
         const form = document.getElementById('posGuideForm');
@@ -883,7 +943,10 @@
         });
         if (hasEmpty || !form.checkValidity()) {
             form.classList.add('was-validated');
-            toastr.error('Kolom tidak boleh kosong', 'Validasi Gagal', { timeOut: 2500, extendedTimeOut: 0 });
+            toastr.error('Kolom tidak boleh kosong', 'Validasi Gagal', {
+                timeOut: 2500,
+                extendedTimeOut: 0
+            });
             const firstInvalid = form.querySelector('.is-invalid, :invalid');
             if (firstInvalid) firstInvalid.focus();
             return;
@@ -893,13 +956,13 @@
         submitBtn.textContent = 'Menyimpan...';
 
         fetch(form.action, {
-            method: 'POST',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'X-CSRF-TOKEN': getCsrfToken()
-            },
-            body: new FormData(form)
-        })
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': getCsrfToken()
+                },
+                body: new FormData(form)
+            })
             .then(async res => {
                 const data = await res.json().catch(() => null);
                 if (data && data.csrf_hash) document.querySelector('meta[name="csrf-token"]').content = data.csrf_hash;
@@ -907,12 +970,21 @@
                 if (res.ok && data && data.success) {
                     posGuideModal.hide();
                     addGuideToDropdown(data.data);
-                    toastr.success('Guide berhasil ditambahkan dan langsung dipilih.', 'Berhasil', { timeOut: 1500, extendedTimeOut: 0 });
+                    toastr.success('Guide berhasil ditambahkan dan langsung dipilih.', 'Berhasil', {
+                        timeOut: 1500,
+                        extendedTimeOut: 0
+                    });
                     return;
                 }
 
                 if (res.status === 422 && data && data.errors) {
-                    const map = { name: 'ng-name', phone: 'ng-phone', email: 'ng-email', gender: 'ng-gender', languages: 'ng-languages' };
+                    const map = {
+                        name: 'ng-name',
+                        phone: 'ng-phone',
+                        email: 'ng-email',
+                        gender: 'ng-gender',
+                        languages: 'ng-languages'
+                    };
                     let firstInvalid = null;
                     Object.entries(data.errors).forEach(([field, msg]) => {
                         const input = document.getElementById(map[field] || '');
@@ -926,7 +998,10 @@
                         }
                     });
                     if (firstInvalid) firstInvalid.focus();
-                    toastr.error('Periksa kembali kolom yang ditandai merah.', 'Validasi Gagal', { timeOut: 2500, extendedTimeOut: 0 });
+                    toastr.error('Periksa kembali kolom yang ditandai merah.', 'Validasi Gagal', {
+                        timeOut: 2500,
+                        extendedTimeOut: 0
+                    });
                     return;
                 }
 
@@ -969,10 +1044,8 @@
                 '<p class="field-error hidden mt-1 text-xs text-rose-600" data-error="guide_id"></p>' +
                 '<div id="guide-selected-info" class="mt-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 flex items-center justify-between hidden">' +
                 '<span class="font-medium">Guide terpilih: <strong id="guide-selected-name">-</strong></span>' +
-                '<div class="flex items-center gap-2">' +
-                '<button type="button" onclick="fillVisitorWithGuideName()" class="text-[11px] font-bold bg-white text-emerald-700 hover:bg-emerald-100/70 border border-emerald-300 px-2 py-0.5 rounded shadow-xs transition">Isi ke Nama Perwakilan</button>' +
                 '<span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">Tercatat di Struk</span>' +
-                '</div></div>');
+                '</div>');
             selectGuide = document.getElementById('select-guide');
             freshSelect = true;
             initGuideSearch();
@@ -983,7 +1056,11 @@
         const value = String(guide.id);
         if (guideChoices) {
             // Choices tidak mengamati perubahan native select: daftar widget perlu ditambah manual (append)
-            if (!freshSelect) guideChoices.setChoices([{ value: value, label: label, selected: true }], 'value', 'label', false);
+            if (!freshSelect) guideChoices.setChoices([{
+                value: value,
+                label: label,
+                selected: true
+            }], 'value', 'label', false);
             guideChoices.setChoiceByValue(value);
         } else {
             selectGuide.value = value;
@@ -992,6 +1069,9 @@
     }
 
     function resetTransaction() {
+        // Kembalikan sumber nama ke Pengunjung dan kosongkan nama asli tersimpan
+        originalVisitorName = '';
+        setNameSource('visitor');
         setGuideEnabled(false);
         const btnUseGuide = document.getElementById('btn-use-guide-name');
         if (btnUseGuide) btnUseGuide.classList.add('hidden');
@@ -1026,11 +1106,23 @@
     async function processOrder() {
         clearFieldErrors();
 
-        const customerName = document.getElementById('visitor-name').value.trim();
-        if (!customerName) {
-            setFieldError('customer_name', 'Nama pengunjung wajib diisi.');
-            document.getElementById('visitor-name').focus();
-            return;
+        // Nama efektif: mode guide pakai nama guide (fallback), mode pengunjung pakai isi input
+        const inputName = document.getElementById('visitor-name');
+        let customerName;
+        if (nameSource === 'guide') {
+            customerName = (posState.guide_name || '').trim();
+            if (!customerName) {
+                setFieldError('customer_name', 'Pilih guide terlebih dahulu untuk mengisi nama.');
+                document.getElementById('select-guide')?.focus?.();
+                return;
+            }
+        } else {
+            customerName = inputName.value.trim();
+            if (!customerName) {
+                setFieldError('customer_name', 'Nama pengunjung wajib diisi.');
+                inputName.focus();
+                return;
+            }
         }
         if (customerName.length < 3) {
             setFieldError('customer_name', 'Minimal 3 karakter.');
@@ -1187,6 +1279,8 @@
     }
 
     document.getElementById('visitor-name').addEventListener('input', e => {
+        // Simpan nama asli pengunjung hanya saat mode Pengunjung (mode guide readonly, tidak menimpa)
+        if (nameSource === 'visitor' && !e.target.readOnly) originalVisitorName = e.target.value;
         document.getElementById('summary-visitor-name').textContent = e.target.value || '- Belum Diisi -';
         const el = document.querySelector('[data-error="customer_name"]');
         if (el) {

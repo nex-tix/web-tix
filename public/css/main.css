@@ -89,6 +89,13 @@
         opacity: 1 !important;
       }
 
+      /* Input terkunci (readonly) — mode nama guide di POS: tampil abu & cursor not-allowed */
+      .input-design[readonly] {
+        background-color: #f1f5f9 !important;
+        color: #64748b !important;
+        cursor: not-allowed;
+      }
+
       /* Prefix "Rp" di sebelah kiri input — menyatu dengan input (border kanan dihapus, radius kanan dihapus) */
       .input-prefix {
         background-color: #f8f9fa !important;
