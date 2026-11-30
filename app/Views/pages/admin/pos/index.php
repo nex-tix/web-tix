@@ -497,16 +497,6 @@
         return parseFloat(t.price || 0);
     }
 
-    const limits = {
-        individual: {
-            min: 1,
-            max: posLimits?.max_individual_per_tx ?? 2
-        },
-        rombongan: {
-            min: posLimits?.min_group_size ?? 3,
-            max: posLimits?.max_group_members ?? 'unlimited'
-        }
-    };
     const posStateCategory = () => totalQty() > 1 ? 'group' : 'individual';
     const rupiah = value => new Intl.NumberFormat('id-ID', {
         style: 'currency',

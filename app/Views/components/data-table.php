@@ -9,7 +9,11 @@
           <p class="text-dark small mb-0"><?= esc($subtitle) ?></p>
         <?php endif; ?>
       </div>
-      <?php if (isset($create_modal_id)): ?>
+      <?php if (!empty($create_disabled)): ?>
+        <button type="button" class="btn btn-secondary btn-sm d-flex align-items-center gap-2 opacity-75" disabled style="cursor: not-allowed;" title="<?= esc($create_disabled_title ?? 'Penambahan data dinonaktifkan') ?>">
+          <i class="bi bi-plus-lg"></i> <?= esc($create_text ?? 'Tambah Data') ?>
+        </button>
+      <?php elseif (isset($create_modal_id)): ?>
         <button type="button" class="btn btn-brand btn-primary btn-sm d-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#<?= esc($create_modal_id) ?>">
           <i class="bi bi-plus-lg"></i> <?= esc($create_text ?? 'Tambah Data') ?>
         </button>
