@@ -46,17 +46,17 @@
       <div class="card border-0 shadow-sm mb-3 bg-white">
         <div class="card-body p-3">
           <div class="custom-progress">
-            <div class="bar-dark" style="width: <?= $report['paymentBreakdown']['cash_pct'] ?>%"></div>
-            <div class="bar-red" style="width: <?= $report['paymentBreakdown']['debit_pct'] ?>%"></div>
+            <div class="bar-red" style="width: <?= $report['paymentBreakdown']['cash_pct'] ?>%"></div>
+            <div class="bar-dark" style="width: <?= $report['paymentBreakdown']['debit_pct'] ?>%"></div>
           </div>
           <div class="progress-legend">
             <div class="d-flex gap-3 flex-wrap">
               <div class="legend-item">
-                <span class="legend-color"></span>
+                <span class="legend-color-tunai"></span>
                 <?= $report['paymentBreakdown']['cash_text'] ?>
               </div>
               <div class="legend-item">
-                <span class="legend-color" style="background-color: #e74c3c"></span>
+                <span class="legend-color-debit"></span>
                 <?= $report['paymentBreakdown']['debit_text'] ?>
               </div>
             </div>

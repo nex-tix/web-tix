@@ -821,12 +821,19 @@
         gap: 6px;
       }
 
-      .progress-legend .legend-color {
+      .progress-legend .legend-color-debit {
         width: 10px;
         height: 10px;
         border-radius: 2px;
         display: inline-block;
         background-color: #2c3136;
+      }
+      .progress-legend .legend-color-tunai {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        display: inline-block;
+        background-color: #e74c3c;
       }
 
       /* Chart Card */
@@ -1405,6 +1412,10 @@
         background-color: #2E3339;
       }
 
+      [data-theme=dark] .cash-row .bar-container .bar-fill.dark {
+        background-color: #f1c40f;
+      }
+
       /* --- Chart Cards --- */
       [data-theme=dark] .chart-card {
         color: #E8EAED;
@@ -1417,6 +1428,19 @@
       [data-theme=dark] .badge-hari-ini {
         background-color: #1E2226;
         border-color: #2E3339;
+      }
+
+      /* dashboard progres color */
+      [data-theme=dark] .progress-legend .legend-color-debit {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        display: inline-block;
+        background-color: #f1c40f;
+      }
+
+      [data-theme=dark] .custom-progress .bar-dark {
+        background-color: #f1c40f ;
       }
 
       /* --- Cash Card --- */

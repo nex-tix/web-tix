@@ -5,7 +5,7 @@
   <div class="cash-row">
     <span class="label"> Setoran tunai </span>
     <div class="bar-container">
-      <div class="bar-fill dark" style="width: <?= esc($cash_rate ?? '') ?>%"></div>
+      <div class="bar-fill red" style="width: <?= esc($cash_rate ?? '') ?>%"></div>
     </div>
     <span class="value"> <?= esc($cash_amount ?? '') ?> </span>
   </div>
@@ -13,7 +13,7 @@
   <div class="cash-row">
     <span class="label"> Mesin EDC </span>
     <div class="bar-container">
-      <div class="bar-fill red" style="width: <?= esc($edc_rate ?? '') ?>%"></div>
+      <div class="bar-fill dark" style="width: <?= esc($edc_rate ?? '') ?>%"></div>
     </div>
     <span class="value"> <?= esc($edc_amount ?? '') ?> </span>
   </div>
