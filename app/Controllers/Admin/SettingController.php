@@ -65,8 +65,33 @@ class SettingController extends BaseController
             return redirect()->to('/admin/settings')->withInput()->with('errors', $this->validator->getErrors())->with('modal', 'edit')->with('edit_key', $key);
         }
 
+        $value = trim((string) $this->request->getPost('setting_value'));
+
+        if (in_array($key, ['show_time_session_1', 'show_time_session_2'], true)) {
+            if (!preg_match('/^([01]?\d|2[0-3]):([0-5]\d)\s*-\s*([01]?\d|2[0-3]):([0-5]\d)$/', $value, $matches)) {
+                return redirect()->to('/admin/settings')
+                    ->withInput()
+                    ->with('errors', ['setting_value' => 'Format jam pertunjukan harus HH:MM - HH:MM (contoh: 17:00 - 18:00).'])
+                    ->with('modal', 'edit')
+                    ->with('edit_key', $key);
+            }
+
+            $startMinutes = ((int) $matches[1] * 60) + (int) $matches[2];
+            $endMinutes   = ((int) $matches[3] * 60) + (int) $matches[4];
+
+            if ($endMinutes <= $startMinutes) {
+                return redirect()->to('/admin/settings')
+                    ->withInput()
+                    ->with('errors', ['setting_value' => 'Jam selesai harus lebih besar dari jam mulai.'])
+                    ->with('modal', 'edit')
+                    ->with('edit_key', $key);
+            }
+
+            $value = sprintf('%02d:%02d - %02d:%02d', (int) $matches[1], (int) $matches[2], (int) $matches[3], (int) $matches[4]);
+        }
+
         $data = [
-            'setting_value' => $this->request->getPost('setting_value'),
+            'setting_value' => $value,
             'updated_by' => session()->get('user_id'),
         ];
 
